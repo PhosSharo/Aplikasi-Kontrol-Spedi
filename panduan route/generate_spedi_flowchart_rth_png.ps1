@@ -212,14 +212,11 @@ $bmp.Save($outMainPath, [System.Drawing.Imaging.ImageFormat]::Png)
 $bmp.Save($outNamedPath, [System.Drawing.Imaging.ImageFormat]::Png)
 $bmp.Save($flowchartSpediPath, [System.Drawing.Imaging.ImageFormat]::Png)
 
-$base64 = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes($outMainPath))
-$svg = @"
-<svg xmlns="http://www.w3.org/2000/svg" width="$canvasW" height="$canvasH" viewBox="0 0 $canvasW $canvasH">
-  <title>Cara Kerja SPEDI RTH - Firmware v15.0 Cargo</title>
-  <image href="data:image/png;base64,$base64" x="0" y="0" width="$canvasW" height="$canvasH"/>
-</svg>
-"@
-Set-Content -LiteralPath $svgPath -Value $svg -Encoding UTF8
+# Jangan overwrite SVG vektor editable dengan PNG base64.
+# Jika SVG diisi tag <image>, Figma akan mengimpornya sebagai satu bitmap/frame.
+if (-not (Test-Path -LiteralPath $svgPath)) {
+    Write-Warning "SVG editable belum ada: $svgPath"
+}
 
 $g.Dispose()
 $bmp.Dispose()

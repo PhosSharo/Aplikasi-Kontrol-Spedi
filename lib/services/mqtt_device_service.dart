@@ -11,8 +11,8 @@ class MqttDeviceService {
   static final MqttDeviceService instance = MqttDeviceService._();
   factory MqttDeviceService() => instance;
 
-  static const _host = 'ballast.proxy.rlwy.net';
-  static const _port = 29053;
+  static const _host = '43.134.123.15';
+  static const _port = 1883;
   static const _username = 'device';
   static const _password = 'spedi2026';
   static const _topicStatus = 'spedi/vehicle/status';

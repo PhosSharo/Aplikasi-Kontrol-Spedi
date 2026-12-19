@@ -63,8 +63,8 @@
 #define WIFI_SSID      "WikWek"
 #define WIFI_PASSWORD  "11334455"
 
-#define MQTT_BROKER    "ballast.proxy.rlwy.net"
-#define MQTT_PORT      29053
+#define MQTT_BROKER    "43.134.123.15"
+#define MQTT_PORT      1883
 #define MQTT_USERNAME  "device"
 #define MQTT_PASS      "spedi2026"
 #define MQTT_CLIENT_ID "spedi-device-01"
